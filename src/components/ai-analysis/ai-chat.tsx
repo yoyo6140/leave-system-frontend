@@ -10,7 +10,9 @@ import {
   useSendChatMessage,
   type ChatMessage,
   type ChatSource,
+  type ChatToolCall,
 } from "@/features/chat/hooks";
+import { toolCallLabel } from "@/features/chat/tool-labels";
 
 type Message = {
   id: number;
@@ -18,6 +20,7 @@ type Message = {
   content: string;
   isError?: boolean;
   sources?: ChatSource[];
+  toolCalls?: ChatToolCall[];
 };
 
 // 引用來源依 document_id 去重，同一份文件只顯示一次
@@ -43,6 +46,25 @@ function SourceList({ sources }: { sources: ChatSource[] }) {
           className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary"
         >
           來源：{s.title}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// AI 回覆下方顯示這輪查詢過的工具，同一個工具本輪可能呼叫多次，依名稱去重
+function ToolCallList({ toolCalls }: { toolCalls: ChatToolCall[] }) {
+  const uniqueNames = Array.from(new Set(toolCalls.map((t) => t.name)));
+  if (uniqueNames.length === 0) return null;
+
+  return (
+    <div className="mt-1.5 flex flex-wrap gap-1.5">
+      {uniqueNames.map((name) => (
+        <span
+          key={name}
+          className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
+        >
+          {toolCallLabel(name)}
         </span>
       ))}
     </div>
@@ -142,6 +164,7 @@ export default function AiChat() {
           role: "model",
           content: result.reply,
           sources: result.sources,
+          toolCalls: result.tool_calls,
         },
       ]);
     } catch {
@@ -208,6 +231,9 @@ export default function AiChat() {
               >
                 {msg.content}
               </div>
+              {msg.role === "model" && msg.toolCalls && msg.toolCalls.length > 0 && (
+                <ToolCallList toolCalls={msg.toolCalls} />
+              )}
               {msg.role === "model" && msg.sources && msg.sources.length > 0 && (
                 <SourceList sources={msg.sources} />
               )}

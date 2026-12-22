@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+env:
+  # build 只是把這個值內嵌進前端程式碼，不會在 CI 裡真的打這個網址，所以用假值即可
+  NEXT_PUBLIC_API_URL: http://localhost:8000
+
+jobs:
+  lint-typecheck-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: 安裝套件
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: 型別檢查
+        run: npx tsc --noEmit
+
+      - name: 單元測試
+        run: npm run test:run
+
+      - name: Build
+        run: npm run build
