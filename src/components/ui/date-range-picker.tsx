@@ -6,6 +6,7 @@ import { zhTW } from "date-fns/locale";
 import { type DateRange } from "react-day-picker";
 import { CalendarIcon } from "lucide-react";
 
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -18,6 +19,7 @@ interface DateRangePickerProps {
   value: DateRange | undefined;
   onChange: (range: DateRange | undefined) => void;
   placeholder?: string;
+  className?: string;
 }
 
 /**
@@ -29,6 +31,7 @@ export function DateRangePicker({
   value,
   onChange,
   placeholder = "選擇請假日期",
+  className,
 }: DateRangePickerProps) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<DateRange | undefined>(value);
@@ -51,7 +54,7 @@ export function DateRangePicker({
         <Button
           type="button"
           variant="outline"
-          className="w-full justify-start px-3 font-normal text-left"
+          className={cn("w-full justify-start px-3 font-normal text-left", className)}
         >
           <CalendarIcon className="mr-2 size-4 text-muted-foreground" />
           {value?.from ? (

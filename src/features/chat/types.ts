@@ -9,7 +9,13 @@ export interface ChatSource {
   chunk_index: number;
 }
 
+export interface ChatToolCall {
+  name: string;
+  args: Record<string, unknown>;
+}
+
 export interface ChatResult {
   reply: string;
   sources: ChatSource[];
+  tool_calls: ChatToolCall[];
 }

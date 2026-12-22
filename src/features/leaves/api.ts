@@ -16,6 +16,8 @@ export const leaveApi = {
     const qs = new URLSearchParams();
     if (params.status) qs.set("status", params.status);
     if (params.search) qs.set("search", params.search);
+    if (params.start_date) qs.set("start_date", params.start_date);
+    if (params.end_date) qs.set("end_date", params.end_date);
     if (params.page) qs.set("page", String(params.page));
     if (params.limit) qs.set("limit", String(params.limit));
     if (params.mine) qs.set("mine", "true");
