@@ -191,7 +191,7 @@ export default function AiChat() {
   }
 
   return (
-    <div className="mx-auto flex h-[calc(100vh-10rem)] max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
+    <div className="flex h-[calc(100vh-10rem)] min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
       <div className="flex items-center justify-between border-b border-border px-5 py-4">
         <div className="flex items-center gap-3">
           <span className="relative flex size-2.5">

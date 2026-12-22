@@ -1,8 +1,9 @@
 "use client";
 
 import AiChat from "@/components/ai-analysis/ai-chat";
+import AiChatGuide from "@/components/ai-analysis/ai-chat-guide";
 
-// AI 分析頁：放置 AI 聊天元件，讓管理者用自然語言查詢請假相關問題
+// AI 分析頁：左邊放 AI 聊天元件，右邊放使用說明面板，讓管理者用自然語言查詢請假相關問題
 export default function AiAnalysisPage() {
   return (
     <div>
@@ -12,7 +13,12 @@ export default function AiAnalysisPage() {
           與 AI 助理對話，查詢請假相關問題
         </p>
       </div>
-      <AiChat />
+      <div className="mx-auto flex max-w-5xl flex-col gap-4 lg:flex-row">
+        <AiChat />
+        <div className="w-full shrink-0 lg:w-72">
+          <AiChatGuide />
+        </div>
+      </div>
     </div>
   );
 }
