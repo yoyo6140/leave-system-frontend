@@ -28,6 +28,7 @@ type NavItem = {
   href: string;
   icon: React.ElementType;
   label: string;
+  description?: string;
   roles: UserRole[];
 };
 
@@ -75,15 +76,16 @@ const ALL_NAV: NavItem[] = [
     roles: ["admin", "employee"],
   },
   {
-    href: "/ai-analysis",
-    icon: Bot,
-    label: "AI 分析",
-    roles: ["admin", "sup_admin"],
-  },
-  {
     href: "/knowledge-base",
     icon: BookOpen,
     label: "知識庫",
+    roles: ["admin", "sup_admin"],
+  },
+  {
+    href: "/ai-analysis",
+    icon: Bot,
+    label: "AI 分析",
+    description: "問假別額度、規章法條、年資福利試算",
     roles: ["admin", "sup_admin"],
   },
   {
@@ -165,7 +167,14 @@ export default function Sidebar({ open = false, onClose }: SidebarProps) {
             )}
           >
             <link.icon className="size-4 shrink-0" />
-            <span className="flex-1">{link.label}</span>
+            <span className="flex-1">
+              {link.label}
+              {link.description && (
+                <span className="block text-[10px] font-normal text-muted-foreground">
+                  {link.description}
+                </span>
+              )}
+            </span>
             {link.href === "/review" && pendingCount > 0 && (
               <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-semibold text-white">
                 {pendingCount > 99 ? "99+" : pendingCount}
