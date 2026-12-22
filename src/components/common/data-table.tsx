@@ -11,6 +11,7 @@ import {
   type SortingState,
   type VisibilityState,
 } from "@tanstack/react-table";
+import { type DateRange } from "react-day-picker";
 
 import {
   Table,
@@ -37,6 +38,9 @@ interface DataTableProps<TData, TValue> {
   statusFilter?: string;
   onStatusFilterChange?: (value: string) => void;
   statusOptions?: readonly string[];
+  /** 伺服器端日期區間篩選（呼叫端已經用 API 的 start_date/end_date 參數篩過 data）；不帶就不顯示 */
+  dateRange?: DateRange;
+  onDateRangeChange?: (range: DateRange | undefined) => void;
   /** 資料重新載入中；只換表格內容，搜尋框繼續掛著、不會被卸載掉焦點 */
   loading?: boolean;
   /** 每頁筆數，預設 12 */
@@ -63,6 +67,8 @@ export function DataTable<TData, TValue>({
   statusFilter,
   onStatusFilterChange,
   statusOptions,
+  dateRange,
+  onDateRangeChange,
   loading = false,
   pageSize = DEFAULT_PAGE_SIZE,
   serverPagination,
@@ -134,6 +140,8 @@ export function DataTable<TData, TValue>({
         statusFilter={statusFilter}
         onStatusFilterChange={onStatusFilterChange}
         statusOptions={statusOptions}
+        dateRange={dateRange}
+        onDateRangeChange={onDateRangeChange}
       />
 
       <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">

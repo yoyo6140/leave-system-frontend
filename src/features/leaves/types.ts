@@ -47,6 +47,10 @@ export interface LeaveStatusUpdateInput {
 export type LeavesQueryParams = {
   status?: string;
   search?: string;
+  /** 篩選請假起始日 >= 此日期，格式 YYYY-MM-DD */
+  start_date?: string;
+  /** 篩選請假起始日 <= 此日期，格式 YYYY-MM-DD */
+  end_date?: string;
   page?: number;
   limit?: number;
   mine?: boolean;

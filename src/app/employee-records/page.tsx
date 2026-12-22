@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Check, RotateCcw, X } from "lucide-react";
+import { format } from "date-fns";
+import { type DateRange } from "react-day-picker";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -36,7 +38,13 @@ export default function EmployeeRecordsPage() {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [page, setPage] = useState(1);
+
+  function handleDateRangeChange(range: DateRange | undefined) {
+    setDateRange(range);
+    setPage(1);
+  }
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -56,6 +64,8 @@ export default function EmployeeRecordsPage() {
     limit: PAGE_SIZE,
     search,
     status: statusFilter || undefined,
+    start_date: dateRange?.from ? format(dateRange.from, "yyyy-MM-dd") : undefined,
+    end_date: dateRange?.to ? format(dateRange.to, "yyyy-MM-dd") : undefined,
   });
   const { data: usersData, isLoading: usersLoading } = useUsersQuery({
     limit: 200,
@@ -153,7 +163,7 @@ export default function EmployeeRecordsPage() {
           </p>
         </div>
 
-        {!loading && records.length === 0 && !searchInput && !statusFilter ? (
+        {!loading && records.length === 0 && !searchInput && !statusFilter && !dateRange ? (
           <Card
             variant="dashed"
             padding="none"
@@ -174,6 +184,8 @@ export default function EmployeeRecordsPage() {
             statusFilter={statusFilter}
             onStatusFilterChange={handleStatusFilterChange}
             statusOptions={LEAVE_STATUSES}
+            dateRange={dateRange}
+            onDateRangeChange={handleDateRangeChange}
             loading={loading}
             pageSize={PAGE_SIZE}
             serverPagination={{

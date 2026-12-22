@@ -1,9 +1,11 @@
 "use client";
 
 import { X, Search } from "lucide-react";
+import { type DateRange } from "react-day-picker";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DateRangePicker } from "@/components/ui/date-range-picker";
 
 interface DataTableToolbarProps {
   /** 伺服器端關鍵字搜尋（打 API 的 search 參數），不是前端欄位過濾 */
@@ -14,9 +16,12 @@ interface DataTableToolbarProps {
   statusFilter?: string;
   onStatusFilterChange?: (value: string) => void;
   statusOptions?: readonly string[];
+  /** 伺服器端日期區間篩選（打 API 的 start_date/end_date 參數）；不帶這組 props 就不顯示 */
+  dateRange?: DateRange;
+  onDateRangeChange?: (range: DateRange | undefined) => void;
 }
 
-// 表格上方的搜尋欄 + 狀態篩選下拉（都是打後端 API 的參數，非前端過濾），有值時顯示清除按鈕
+// 表格上方的搜尋欄 + 狀態篩選下拉 + 日期區間篩選（都是打後端 API 的參數，非前端過濾），有值時顯示清除按鈕
 export function DataTableToolbar({
   search,
   onSearchChange,
@@ -24,8 +29,11 @@ export function DataTableToolbar({
   statusFilter = "",
   onStatusFilterChange,
   statusOptions = [],
+  dateRange,
+  onDateRangeChange,
 }: DataTableToolbarProps) {
-  const isFiltered = search.length > 0 || statusFilter.length > 0;
+  const isFiltered =
+    search.length > 0 || statusFilter.length > 0 || !!dateRange?.from;
 
   return (
     <div className="flex items-center justify-between gap-3">
@@ -57,6 +65,18 @@ export function DataTableToolbar({
           </select>
         )}
 
+        {/* 日期區間篩選（打後端 API，非前端過濾） */}
+        {onDateRangeChange && (
+          <div className="w-56">
+            <DateRangePicker
+              value={dateRange}
+              onChange={onDateRangeChange}
+              placeholder="篩選日期區間"
+              className="h-8 text-sm"
+            />
+          </div>
+        )}
+
         {isFiltered && (
           <Button
             variant="ghost"
@@ -65,6 +85,7 @@ export function DataTableToolbar({
             onClick={() => {
               onSearchChange("");
               onStatusFilterChange?.("");
+              onDateRangeChange?.(undefined);
             }}
           >
             清除
